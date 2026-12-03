@@ -12,11 +12,19 @@ from PIL import Image, ImageDraw, ImageFont
 class Renderer:
     """Display native window contents; no authored gameplay text or command definitions."""
 
-    def __init__(self, runtime: Path) -> None:
+    def __init__(self, runtime: Path, button_labels=None) -> None:
         self.atlas = Image.open(runtime / "tiles.bmp").convert("RGB")
         self.font = ImageFont.load(str(runtime / "font.pil"))
         self.tiles: dict[int, Image.Image] = {}
         self.canvas = Image.new("RGB", (1280, 720))
+        self.button_labels = {
+            "confirm": "Z",
+            "back": "X",
+            "commands": "C",
+            "inventory": "V",
+            "directions": "Arrows",
+            **(button_labels or {}),
+        }
 
     def _text(self, text: str, x: int, y: int, color=(235, 235, 235), scale=2) -> None:
         text = text.encode("latin-1", errors="replace").decode("latin-1")
@@ -71,9 +79,14 @@ class Renderer:
             self._document(controller, body_y, 6 if has_map else 19)
         else:
             self._menu(controller, body_y, 4 if has_map else 17)
-        footer = ("Arrows: move cursor  Z: select location  X: cancel  C: keyboard"
-                  if controller.kind == "position" else
-                  "Arrows: move/select  Z: confirm/pick up  X: cancel/search  C: commands/keys  V: inventory")
+        labels = self.button_labels
+        footer = (
+            f"{labels['directions']}: move/select  "
+            f"{labels['confirm']}: confirm/pick up  "
+            f"{labels['back']}: cancel/search  "
+            f"{labels['commands']}: commands/keys  "
+            f"{labels['inventory']}: inventory"
+        )
         self._text(footer, 16, 694)
         return np.array(self.canvas, dtype=np.uint8)
 

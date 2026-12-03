@@ -24,14 +24,14 @@ class _NativeEngine(gym.Env):
     metadata = {"render_modes": ["rgb_array"], "render_fps": 10}
 
     def __init__(self, runtime: str | None = None, player_directory: str | None = None,
-                 render_mode: str = "rgb_array", game_mode: str = "classic") -> None:
+                 render_mode: str = "rgb_array", game_mode: str = "classic", button_labels=None) -> None:
         if render_mode != "rgb_array":
             raise ValueError("The native desktop port supports render_mode='rgb_array'")
         self.render_mode = render_mode
         directory = Path(runtime) if runtime else default_home() / "runtime"
         self.session = NativeSession(directory, Path(player_directory) if player_directory else None,
                                      game_mode=game_mode)
-        self.renderer = Renderer(directory)
+        self.renderer = Renderer(directory, button_labels=button_labels)
         self.controller: Controller | None = None
         self.action_space = gym.spaces.Discrete(8)
         self.observation_space = gym.spaces.Dict({
