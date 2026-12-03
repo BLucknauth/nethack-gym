@@ -1,0 +1,14 @@
+{
+  "nethack_ds": {
+    "repository": "https://github.com/fancypantalons/nethackds",
+    "commit": "b9b1dff60b45f29af43c5d9c4318ff608724f516",
+    "verified_upstream_files": 820,
+    "license": "nethack_ds/dat/license"
+  },
+  "gnollhack_reference": {
+    "repository": "https://github.com/hyvanmielenpelit/GnollHack",
+    "provenance": "gnollhack_reference/PROVENANCE.json",
+    "license": "gnollhack_reference/LICENSE.md",
+    "scope": "Supplied reference snapshot; modern.inc contains adaptations."
+  }
+}

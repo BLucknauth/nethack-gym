@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nethack-gym"
+version = "0.1.0"
+description = "NetHack with original tiles and a gamepad interface."
+readme = "README.md"
+license = "NGPL"
+license-files = ["LICENSE", "nethack_gym/THIRD_PARTY.md", "nethack_gym/_vendor/gnollhack_reference/LICENSE.md"]
+requires-python = ">=3.10,<3.14"
+dependencies = ["gymnasium", "numpy", "pillow", "pygame-ce"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.scripts]
+nethack-gym-build = "nethack_gym.build:main"
+nethack-campaign = "nethack_gym.campaign:main"
+nethack-gym = "nethack_gym.play:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["nethack_gym"]
+
+[tool.setuptools.package-data]
+nethack_gym = [
+    "THIRD_PARTY.md",
+    "bridge.c",
+    "modern.inc",
+    "_vendor/nethack_ds/*",
+    "_vendor/nethack_ds/**/*",
+    "_vendor/gnollhack_reference/*",
+    "_vendor/gnollhack_reference/**/*",
+    "_vendor/PROVENANCE.json",
+]

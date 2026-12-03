@@ -1,0 +1,8 @@
+include LICENSE README.md CHANGES.md
+include .gitmodules
+recursive-include docs *.md
+recursive-include tests *.py
+recursive-include integration_tests *.py *.md
+recursive-include nethack_gym/_vendor *
+global-exclude .git *.py[cod]
+prune nethack_gym/_vendor/nethack_ds/.git

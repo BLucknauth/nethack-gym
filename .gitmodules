@@ -1,0 +1,3 @@
+[submodule "nethack_gym/_vendor/nethack_ds"]
+	path = nethack_gym/_vendor/nethack_ds
+	url = https://github.com/fancypantalons/nethackds.git
