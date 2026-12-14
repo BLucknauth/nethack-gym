@@ -91,6 +91,14 @@ def prepare(source: Path, home: Path) -> Path:
     if work.exists():
         shutil.rmtree(work)
     shutil.copytree(source, work, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+    replace_once(work / "src/role.c",
+                 "    for (i = 0; i < SIZE(roles); ++i)\n"
+                 "        if (ok_role(i, ROLE_NONE, ROLE_NONE, ROLE_NONE)",
+                 "    for (i = 0; i < SIZE(roles) - 1; ++i)\n"
+                 "        if (ok_role(i, ROLE_NONE, ROLE_NONE, ROLE_NONE)")
+    role = work / "src/role.c"
+    role.write_text("/* Modified 2026-12-14: exclude the empty role-table sentinel. "
+                    "See build.py. */\n" + role.read_text())
     package = Path(__file__).resolve().parent
     shutil.copy2(package / "bridge.c", work / "src" / "desktop.c")
     replace_once(work / "src/do_name.c", "        c = nh_poskey(&tx, &ty, &sidx);",
